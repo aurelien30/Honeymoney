@@ -1,0 +1,30 @@
+# Dépendances : réinstallées avec "npm ci"
+node_modules/
+
+# Fichiers générés par la compilation
+dist/
+out/
+release/
+
+# Secrets : ne doivent jamais partir sur GitHub
+.env
+.env.*
+# Exception : le modèle sans mots de passe
+!.env.example
+
+# Journaux
+*.log
+
+# Résultats des tests
+coverage/
+playwright-report/
+test-results/
+
+# Sauvegardes : elles contiendront des données financières
+backups/
+*.dump
+*.backup
+
+# Fichiers créés par Windows
+Thumbs.db
+desktop.ini
