@@ -1,0 +1,35 @@
+{
+  "name": "honeymoney",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "check": "eslint . && prettier --check . && vitest run && npm run typecheck --prefix backend && npm run typecheck --prefix desktop"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aurelien30/Honeymoney.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aurelien30/Honeymoney/issues"
+  },
+  "homepage": "https://github.com/aurelien30/Honeymoney#readme",
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^4.1.12"
+  }
+}

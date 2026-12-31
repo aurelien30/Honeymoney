@@ -13,14 +13,16 @@ function securityPolicy(): Plugin {
       const script = isDev ? "'self' 'unsafe-inline'" : "'self'";
       const socket = isDev ? " ws://localhost:5173" : "";
 
-      return [{
-        tag: "meta",
-        attrs: {
-          "http-equiv": "Content-Security-Policy",
-          content: `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:3000${socket}`,
+      return [
+        {
+          tag: "meta",
+          attrs: {
+            "http-equiv": "Content-Security-Policy",
+            content: `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:3000${socket}`,
+          },
+          injectTo: "head-prepend",
         },
-        injectTo: "head-prepend",
-      }];
+      ];
     },
   };
 }

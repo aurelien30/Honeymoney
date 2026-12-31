@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM"],          // DOM : les objets du navigateur
-    "types": ["node", "vite/client"],  // vite/client : autorise l'import du CSS
+    "lib": ["ES2022", "DOM"], // DOM : les objets du navigateur
+    "types": ["node", "vite/client"], // vite/client : autorise l'import du CSS
     "module": "ESNext",
-    "moduleResolution": "Bundler",     // Vite résout les imports
+    "moduleResolution": "Bundler", // Vite résout les imports
     "jsx": "react-jsx",
     "strict": true,
-    "noEmit": true,                    // tsc vérifie, Vite compile
+    "noEmit": true, // tsc vérifie, Vite compile
     "skipLibCheck": true
   },
   "include": ["electron", "modele", "controleur", "vue", "electron.vite.config.ts"]

@@ -1,4 +1,17 @@
 /* Couleurs du cahier des charges */
-body { margin: 0; padding: 32px; font-family: "Segoe UI", sans-serif; background: #ffffff; color: #171717; }
+body {
+  margin: 0;
+  padding: 32px;
+  font-family: "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #171717;
+}
 /* Le jaune est réservé à l'action principale */
-button { padding: 8px 16px; border: 0; border-radius: 4px; background: #e7b82e; color: #171717; cursor: pointer; }
+button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #e7b82e;
+  color: #171717;
+  cursor: pointer;
+}
