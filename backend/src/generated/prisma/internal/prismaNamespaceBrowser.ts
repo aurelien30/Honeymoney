@@ -50,6 +50,9 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
   User: "User",
   Category: "Category",
+  Transaction: "Transaction",
+  Budget: "Budget",
+  Setting: "Setting",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -93,6 +96,49 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum =
   (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum];
 
+export const TransactionScalarFieldEnum = {
+  id: "id",
+  userId: "userId",
+  categoryId: "categoryId",
+  title: "title",
+  amount: "amount",
+  type: "type",
+  description: "description",
+  transactionDate: "transactionDate",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+} as const;
+
+export type TransactionScalarFieldEnum =
+  (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum];
+
+export const BudgetScalarFieldEnum = {
+  id: "id",
+  userId: "userId",
+  categoryId: "categoryId",
+  amountLimit: "amountLimit",
+  month: "month",
+  year: "year",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+} as const;
+
+export type BudgetScalarFieldEnum =
+  (typeof BudgetScalarFieldEnum)[keyof typeof BudgetScalarFieldEnum];
+
+export const SettingScalarFieldEnum = {
+  id: "id",
+  userId: "userId",
+  theme: "theme",
+  dateFormat: "dateFormat",
+  notificationsEnabled: "notificationsEnabled",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+} as const;
+
+export type SettingScalarFieldEnum =
+  (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum];
+
 export const SortOrder = {
   asc: "asc",
   desc: "desc",
@@ -106,3 +152,10 @@ export const QueryMode = {
 } as const;
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
+
+export const NullsOrder = {
+  first: "first",
+  last: "last",
+} as const;
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];

@@ -26,3 +26,18 @@ export type User = Prisma.UserModel;
  *
  */
 export type Category = Prisma.CategoryModel;
+/**
+ * Model Transaction
+ *
+ */
+export type Transaction = Prisma.TransactionModel;
+/**
+ * Model Budget
+ *
+ */
+export type Budget = Prisma.BudgetModel;
+/**
+ * Model Setting
+ *
+ */
+export type Setting = Prisma.SettingModel;

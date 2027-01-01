@@ -196,6 +196,8 @@ export type CategoryWhereInput = {
   icon?: Prisma.StringFilter<"Category"> | string;
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string;
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+  transactions?: Prisma.TransactionListRelationFilter;
+  budgets?: Prisma.BudgetListRelationFilter;
 };
 
 export type CategoryOrderByWithRelationInput = {
@@ -207,11 +209,15 @@ export type CategoryOrderByWithRelationInput = {
   icon?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   user?: Prisma.UserOrderByWithRelationInput;
+  transactions?: Prisma.TransactionOrderByRelationAggregateInput;
+  budgets?: Prisma.BudgetOrderByRelationAggregateInput;
 };
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<
   {
     id?: string;
+    id_userId?: Prisma.CategoryIdUserIdCompoundUniqueInput;
+    id_userId_type?: Prisma.CategoryIdUserIdTypeCompoundUniqueInput;
     AND?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
     OR?: Prisma.CategoryWhereInput[];
     NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
@@ -222,8 +228,10 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<
     icon?: Prisma.StringFilter<"Category"> | string;
     createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+    transactions?: Prisma.TransactionListRelationFilter;
+    budgets?: Prisma.BudgetListRelationFilter;
   },
-  "id"
+  "id" | "id_userId" | "id_userId_type"
 >;
 
 export type CategoryOrderByWithAggregationInput = {
@@ -262,6 +270,8 @@ export type CategoryCreateInput = {
   icon: string;
   createdAt?: Date | string;
   user: Prisma.UserCreateNestedOneWithoutCategoriesInput;
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput;
 };
 
 export type CategoryUncheckedCreateInput = {
@@ -272,6 +282,8 @@ export type CategoryUncheckedCreateInput = {
   color: string;
   icon: string;
   createdAt?: Date | string;
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput;
 };
 
 export type CategoryUpdateInput = {
@@ -282,6 +294,8 @@ export type CategoryUpdateInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput;
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput;
 };
 
 export type CategoryUncheckedUpdateInput = {
@@ -292,6 +306,8 @@ export type CategoryUncheckedUpdateInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string;
   icon?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput;
 };
 
 export type CategoryCreateManyInput = {
@@ -333,6 +349,17 @@ export type CategoryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
 };
 
+export type CategoryIdUserIdCompoundUniqueInput = {
+  id: string;
+  userId: string;
+};
+
+export type CategoryIdUserIdTypeCompoundUniqueInput = {
+  id: string;
+  userId: string;
+  type: $Enums.CategoryType;
+};
+
 export type CategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
@@ -361,6 +388,11 @@ export type CategoryMinOrderByAggregateInput = {
   color?: Prisma.SortOrder;
   icon?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+};
+
+export type CategoryScalarRelationFilter = {
+  is?: Prisma.CategoryWhereInput;
+  isNot?: Prisma.CategoryWhereInput;
 };
 
 export type CategoryCreateNestedManyWithoutUserInput = {
@@ -453,6 +485,58 @@ export type EnumCategoryTypeFieldUpdateOperationsInput = {
   set?: $Enums.CategoryType;
 };
 
+export type CategoryCreateNestedOneWithoutTransactionsInput = {
+  create?: Prisma.XOR<
+    Prisma.CategoryCreateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedCreateWithoutTransactionsInput
+  >;
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutTransactionsInput;
+  connect?: Prisma.CategoryWhereUniqueInput;
+};
+
+export type CategoryUpdateOneRequiredWithoutTransactionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.CategoryCreateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedCreateWithoutTransactionsInput
+  >;
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutTransactionsInput;
+  upsert?: Prisma.CategoryUpsertWithoutTransactionsInput;
+  connect?: Prisma.CategoryWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.CategoryUpdateToOneWithWhereWithoutTransactionsInput,
+      Prisma.CategoryUpdateWithoutTransactionsInput
+    >,
+    Prisma.CategoryUncheckedUpdateWithoutTransactionsInput
+  >;
+};
+
+export type CategoryCreateNestedOneWithoutBudgetsInput = {
+  create?: Prisma.XOR<
+    Prisma.CategoryCreateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedCreateWithoutBudgetsInput
+  >;
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutBudgetsInput;
+  connect?: Prisma.CategoryWhereUniqueInput;
+};
+
+export type CategoryUpdateOneRequiredWithoutBudgetsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.CategoryCreateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedCreateWithoutBudgetsInput
+  >;
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutBudgetsInput;
+  upsert?: Prisma.CategoryUpsertWithoutBudgetsInput;
+  connect?: Prisma.CategoryWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.CategoryUpdateToOneWithWhereWithoutBudgetsInput,
+      Prisma.CategoryUpdateWithoutBudgetsInput
+    >,
+    Prisma.CategoryUncheckedUpdateWithoutBudgetsInput
+  >;
+};
+
 export type CategoryCreateWithoutUserInput = {
   id?: string;
   name: string;
@@ -460,6 +544,8 @@ export type CategoryCreateWithoutUserInput = {
   color: string;
   icon: string;
   createdAt?: Date | string;
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput;
 };
 
 export type CategoryUncheckedCreateWithoutUserInput = {
@@ -469,6 +555,8 @@ export type CategoryUncheckedCreateWithoutUserInput = {
   color: string;
   icon: string;
   createdAt?: Date | string;
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput;
 };
 
 export type CategoryCreateOrConnectWithoutUserInput = {
@@ -525,6 +613,150 @@ export type CategoryScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string;
 };
 
+export type CategoryCreateWithoutTransactionsInput = {
+  id?: string;
+  name: string;
+  type: $Enums.CategoryType;
+  color: string;
+  icon: string;
+  createdAt?: Date | string;
+  user: Prisma.UserCreateNestedOneWithoutCategoriesInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput;
+};
+
+export type CategoryUncheckedCreateWithoutTransactionsInput = {
+  id?: string;
+  userId: string;
+  name: string;
+  type: $Enums.CategoryType;
+  color: string;
+  icon: string;
+  createdAt?: Date | string;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput;
+};
+
+export type CategoryCreateOrConnectWithoutTransactionsInput = {
+  where: Prisma.CategoryWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CategoryCreateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedCreateWithoutTransactionsInput
+  >;
+};
+
+export type CategoryUpsertWithoutTransactionsInput = {
+  update: Prisma.XOR<
+    Prisma.CategoryUpdateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedUpdateWithoutTransactionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CategoryCreateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedCreateWithoutTransactionsInput
+  >;
+  where?: Prisma.CategoryWhereInput;
+};
+
+export type CategoryUpdateToOneWithWhereWithoutTransactionsInput = {
+  where?: Prisma.CategoryWhereInput;
+  data: Prisma.XOR<
+    Prisma.CategoryUpdateWithoutTransactionsInput,
+    Prisma.CategoryUncheckedUpdateWithoutTransactionsInput
+  >;
+};
+
+export type CategoryUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType;
+  color?: Prisma.StringFieldUpdateOperationsInput | string;
+  icon?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput;
+};
+
+export type CategoryUncheckedUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType;
+  color?: Prisma.StringFieldUpdateOperationsInput | string;
+  icon?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput;
+};
+
+export type CategoryCreateWithoutBudgetsInput = {
+  id?: string;
+  name: string;
+  type: $Enums.CategoryType;
+  color: string;
+  icon: string;
+  createdAt?: Date | string;
+  user: Prisma.UserCreateNestedOneWithoutCategoriesInput;
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput;
+};
+
+export type CategoryUncheckedCreateWithoutBudgetsInput = {
+  id?: string;
+  userId: string;
+  name: string;
+  type: $Enums.CategoryType;
+  color: string;
+  icon: string;
+  createdAt?: Date | string;
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput;
+};
+
+export type CategoryCreateOrConnectWithoutBudgetsInput = {
+  where: Prisma.CategoryWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CategoryCreateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedCreateWithoutBudgetsInput
+  >;
+};
+
+export type CategoryUpsertWithoutBudgetsInput = {
+  update: Prisma.XOR<
+    Prisma.CategoryUpdateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedUpdateWithoutBudgetsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CategoryCreateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedCreateWithoutBudgetsInput
+  >;
+  where?: Prisma.CategoryWhereInput;
+};
+
+export type CategoryUpdateToOneWithWhereWithoutBudgetsInput = {
+  where?: Prisma.CategoryWhereInput;
+  data: Prisma.XOR<
+    Prisma.CategoryUpdateWithoutBudgetsInput,
+    Prisma.CategoryUncheckedUpdateWithoutBudgetsInput
+  >;
+};
+
+export type CategoryUpdateWithoutBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType;
+  color?: Prisma.StringFieldUpdateOperationsInput | string;
+  icon?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  user?: Prisma.UserUpdateOneRequiredWithoutCategoriesNestedInput;
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput;
+};
+
+export type CategoryUncheckedUpdateWithoutBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  type?: Prisma.EnumCategoryTypeFieldUpdateOperationsInput | $Enums.CategoryType;
+  color?: Prisma.StringFieldUpdateOperationsInput | string;
+  icon?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput;
+};
+
 export type CategoryCreateManyUserInput = {
   id?: string;
   name: string;
@@ -541,6 +773,8 @@ export type CategoryUpdateWithoutUserInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string;
   icon?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput;
 };
 
 export type CategoryUncheckedUpdateWithoutUserInput = {
@@ -550,6 +784,8 @@ export type CategoryUncheckedUpdateWithoutUserInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string;
   icon?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput;
 };
 
 export type CategoryUncheckedUpdateManyWithoutUserInput = {
@@ -559,6 +795,52 @@ export type CategoryUncheckedUpdateManyWithoutUserInput = {
   color?: Prisma.StringFieldUpdateOperationsInput | string;
   icon?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+/**
+ * Count Type CategoryCountOutputType
+ */
+
+export type CategoryCountOutputType = {
+  transactions: number;
+  budgets: number;
+};
+
+export type CategoryCountOutputTypeSelect<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  transactions?: boolean | CategoryCountOutputTypeCountTransactionsArgs;
+  budgets?: boolean | CategoryCountOutputTypeCountBudgetsArgs;
+};
+
+/**
+ * CategoryCountOutputType without action
+ */
+export type CategoryCountOutputTypeDefaultArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the CategoryCountOutputType
+   */
+  select?: Prisma.CategoryCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * CategoryCountOutputType without action
+ */
+export type CategoryCountOutputTypeCountTransactionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TransactionWhereInput;
+};
+
+/**
+ * CategoryCountOutputType without action
+ */
+export type CategoryCountOutputTypeCountBudgetsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.BudgetWhereInput;
 };
 
 export type CategorySelect<
@@ -573,6 +855,9 @@ export type CategorySelect<
     icon?: boolean;
     createdAt?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>;
+    budgets?: boolean | Prisma.Category$budgetsArgs<ExtArgs>;
+    _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["category"]
 >;
@@ -629,6 +914,9 @@ export type CategoryInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>;
+  budgets?: boolean | Prisma.Category$budgetsArgs<ExtArgs>;
+  _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type CategoryIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -647,6 +935,8 @@ export type $CategoryPayload<
   name: "Category";
   objects: {
     user: Prisma.$UserPayload<ExtArgs>;
+    transactions: Prisma.$TransactionPayload<ExtArgs>[];
+    budgets: Prisma.$BudgetPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1206,6 +1496,28 @@ export interface Prisma__CategoryClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  transactions<T extends Prisma.Category$transactionsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Category$transactionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TransactionPayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  budgets<T extends Prisma.Category$budgetsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Category$budgetsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$BudgetPayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1669,6 +1981,59 @@ export type CategoryDeleteManyArgs<
    * Limit how many Categories to delete.
    */
   limit?: number;
+};
+
+/**
+ * Category.transactions
+ */
+export type Category$transactionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Transaction
+   */
+  select?: Prisma.TransactionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Transaction
+   */
+  omit?: Prisma.TransactionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionInclude<ExtArgs> | null;
+  where?: Prisma.TransactionWhereInput;
+  orderBy?:
+    Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[];
+  cursor?: Prisma.TransactionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[];
+};
+
+/**
+ * Category.budgets
+ */
+export type Category$budgetsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Budget
+   */
+  select?: Prisma.BudgetSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Budget
+   */
+  omit?: Prisma.BudgetOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetInclude<ExtArgs> | null;
+  where?: Prisma.BudgetWhereInput;
+  orderBy?: Prisma.BudgetOrderByWithRelationInput | Prisma.BudgetOrderByWithRelationInput[];
+  cursor?: Prisma.BudgetWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.BudgetScalarFieldEnum | Prisma.BudgetScalarFieldEnum[];
 };
 
 /**

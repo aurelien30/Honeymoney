@@ -1,10 +1,16 @@
 import cors from "cors";
 import express from "express";
+import { AuthController } from "../controleur/AuthController.js";
 import { HealthController } from "../controleur/HealthController.js";
+import { ErrorHandler } from "../middlewares/ErrorHandler.js";
 import { ApplicationModel } from "../modele/ApplicationModel.js";
 import { DatabaseModel } from "../modele/DatabaseModel.js";
+import { UserModel } from "../modele/UserModel.js";
+import { AuthRoutes } from "../routes/AuthRoutes.js";
 import { HealthRoutes } from "../routes/HealthRoutes.js";
+import { AuthService } from "../services/AuthService.js";
 import { HealthView } from "../vue/HealthView.js";
+import { UserView } from "../vue/UserView.js";
 import { Database } from "./Database.js";
 
 /** Assemble le serveur : protections, objets MVC et routes. */
@@ -16,6 +22,8 @@ export class App {
     this.server.disable("x-powered-by");
     // Autorise l'interface de développement, et elle seule.
     this.server.use(cors({ origin: "http://localhost:5173" }));
+    // Lit le JSON reçu, avec une taille limitée.
+    this.server.use(express.json({ limit: "10kb" }));
 
     // Assemblage : chaque objet reçoit ce dont il a besoin.
     const database = new Database(databaseUrl);
@@ -25,6 +33,12 @@ export class App {
       new HealthView(),
     );
     this.server.use("/api/v1", new HealthRoutes(controller).router);
+    const auth = new AuthController(
+      new AuthService(new UserModel(database.client)),
+      new UserView(),
+    );
+    this.server.use("/api/v1/auth", new AuthRoutes(auth).router);
+    this.server.use(new ErrorHandler().handle);
   }
 
   /** Met le serveur à l'écoute : c'est ce qui maintient le programme en vie. */
