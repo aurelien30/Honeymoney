@@ -25,6 +25,9 @@ model User {
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
   categories   Category[]
+  transactions Transaction[]
+  budgets      Budget[]
+  setting      Setting?
 
   @@map("users")
 }
@@ -39,8 +42,67 @@ model Category {
   createdAt DateTime     @default(now()) @map("created_at")
   // Clé étrangère : interdit de supprimer un utilisateur qui a des catégories.
   user      User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  transactions Transaction[]
+  budgets      Budget[]
 
+  // Combinaisons que les autres tables pourront référencer.
+  @@unique([id, userId])
+  @@unique([id, userId, type])
   // Accélère la recherche des catégories d'un utilisateur.
   @@index([userId])
   @@map("categories")
+}
+
+model Transaction {
+  id              String       @id @default(uuid()) @db.Uuid
+  userId          String       @map("user_id") @db.Uuid
+  categoryId      String       @map("category_id") @db.Uuid
+  title           String
+  // Decimal, jamais Float : l'argent doit être exact.
+  amount          Decimal      @db.Decimal(12, 2)
+  type            CategoryType
+  description     String?
+  transactionDate DateTime     @map("transaction_date") @db.Date
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // La catégorie doit avoir le même propriétaire ET le même type.
+  category Category @relation(fields: [categoryId, userId, type], references: [id, userId, type], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([userId, transactionDate])
+  @@map("transactions")
+}
+
+model Budget {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  categoryId  String   @map("category_id") @db.Uuid
+  amountLimit Decimal  @map("amount_limit") @db.Decimal(12, 2)
+  month       Int
+  year        Int
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  category Category @relation(fields: [categoryId, userId], references: [id, userId], onDelete: Restrict, onUpdate: Restrict)
+
+  // Un seul budget par catégorie et par mois.
+  @@unique([userId, categoryId, month, year])
+  @@map("budgets")
+}
+
+model Setting {
+  id                   String   @id @default(uuid()) @db.Uuid
+  // unique : une seule configuration par utilisateur.
+  userId               String   @unique @map("user_id") @db.Uuid
+  theme                String   @default("light")
+  dateFormat           String   @default("DD/MM/YYYY") @map("date_format")
+  notificationsEnabled Boolean  @default(true) @map("notifications_enabled")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("settings")
 }
