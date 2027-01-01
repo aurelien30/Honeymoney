@@ -12,4 +12,5 @@ export type * from "./models/Category.js";
 export type * from "./models/Transaction.js";
 export type * from "./models/Budget.js";
 export type * from "./models/Setting.js";
+export type * from "./models/Session.js";
 export type * from "./commonInputTypes.js";

@@ -41,3 +41,8 @@ export type Budget = Prisma.BudgetModel;
  *
  */
 export type Setting = Prisma.SettingModel;
+/**
+ * Model Session
+ *
+ */
+export type Session = Prisma.SessionModel;

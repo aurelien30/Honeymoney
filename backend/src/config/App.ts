@@ -2,14 +2,21 @@ import cors from "cors";
 import express from "express";
 import { AuthController } from "../controleur/AuthController.js";
 import { HealthController } from "../controleur/HealthController.js";
+import { SessionController } from "../controleur/SessionController.js";
 import { ErrorHandler } from "../middlewares/ErrorHandler.js";
+import { LoginLimiter } from "../middlewares/LoginLimiter.js";
+import { RequireAuth } from "../middlewares/RequireAuth.js";
 import { ApplicationModel } from "../modele/ApplicationModel.js";
 import { DatabaseModel } from "../modele/DatabaseModel.js";
+import { SessionModel } from "../modele/SessionModel.js";
 import { UserModel } from "../modele/UserModel.js";
 import { AuthRoutes } from "../routes/AuthRoutes.js";
 import { HealthRoutes } from "../routes/HealthRoutes.js";
+import { SessionRoutes } from "../routes/SessionRoutes.js";
 import { AuthService } from "../services/AuthService.js";
 import { HealthView } from "../vue/HealthView.js";
+import { LoginService } from "../services/LoginService.js";
+import { SessionService } from "../services/SessionService.js";
 import { UserView } from "../vue/UserView.js";
 import { Database } from "./Database.js";
 
@@ -38,6 +45,15 @@ export class App {
       new UserView(),
     );
     this.server.use("/api/v1/auth", new AuthRoutes(auth).router);
+    // Connexion et sessions.
+    const sessions = new SessionService(new SessionModel(database.client));
+    const session = new SessionController(
+      new LoginService(new UserModel(database.client), sessions),
+      sessions,
+      new UserView(),
+    );
+    const routes = new SessionRoutes(session, new LoginLimiter(), new RequireAuth(sessions));
+    this.server.use("/api/v1", routes.router);
     this.server.use(new ErrorHandler().handle);
   }
 

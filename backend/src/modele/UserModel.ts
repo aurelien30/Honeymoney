@@ -12,4 +12,12 @@ export class UserModel {
     // select : le hachage ne ressort jamais de cette méthode.
     return this.client.user.create({ data, select: { id: true, username: true, email: true } });
   }
+
+  // Seule lecture du hachage, réservée à la connexion.
+  findByEmail(email: string) {
+    return this.client.user.findUnique({
+      where: { email },
+      select: { id: true, username: true, email: true, passwordHash: true },
+    });
+  }
 }

@@ -53,6 +53,7 @@ export const ModelName = {
   Transaction: "Transaction",
   Budget: "Budget",
   Setting: "Setting",
+  Session: "Session",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -138,6 +139,17 @@ export const SettingScalarFieldEnum = {
 
 export type SettingScalarFieldEnum =
   (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum];
+
+export const SessionScalarFieldEnum = {
+  id: "id",
+  userId: "userId",
+  tokenHash: "tokenHash",
+  expiresAt: "expiresAt",
+  createdAt: "createdAt",
+} as const;
+
+export type SessionScalarFieldEnum =
+  (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum];
 
 export const SortOrder = {
   asc: "asc",

@@ -28,6 +28,7 @@ model User {
   transactions Transaction[]
   budgets      Budget[]
   setting      Setting?
+  sessions     Session[]
 
   @@map("users")
 }
@@ -105,4 +106,18 @@ model Setting {
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@map("settings")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  // Empreinte du jeton : une fuite de la base ne donne pas de badge utilisable.
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  // Supprimer le compte supprime ses sessions.
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
 }
