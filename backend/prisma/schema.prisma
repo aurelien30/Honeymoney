@@ -1,0 +1,46 @@
+// Le client TypeScript est généré dans nos sources.
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Seules valeurs autorisées pour le type d'une catégorie.
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  username     String
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  currency     String     @default("EUR")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  categories   Category[]
+
+  @@map("users")
+}
+
+model Category {
+  id        String       @id @default(uuid()) @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  name      String
+  type      CategoryType
+  color     String
+  icon      String
+  createdAt DateTime     @default(now()) @map("created_at")
+  // Clé étrangère : interdit de supprimer un utilisateur qui a des catégories.
+  user      User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  // Accélère la recherche des catégories d'un utilisateur.
+  @@index([userId])
+  @@map("categories")
+}

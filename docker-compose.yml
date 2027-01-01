@@ -9,6 +9,8 @@ services:
       dockerfile: ../docker/backend/Dockerfile
     environment:
       PORT: 3000
+      # Le backend utilise le compte limité.
+      DATABASE_URL: postgresql://honeymoney_app:${APP_DB_PASSWORD}@database:5432/honeymoney
     ports:
       - "127.0.0.1:3000:3000"
     develop:
@@ -20,6 +22,8 @@ services:
           path: ./backend/package.json
         - action: rebuild
           path: ./backend/package-lock.json
+        - action: rebuild
+          path: ./backend/prisma
 
   database:
     image: postgres:18
@@ -38,6 +42,22 @@ services:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U honeymoney_admin -d honeymoney"]
       interval: 5s
       retries: 10
+
+  # Outil lancé à la demande : lui seul utilise le compte administrateur.
+  migrate:
+    profiles: ["tools"]
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://honeymoney_admin:${POSTGRES_PASSWORD}@database:5432/honeymoney
+    volumes:
+      # Les migrations créées dans le conteneur arrivent sur ton PC.
+      - ./backend/prisma:/app/prisma
+      - ./database/migrations:/app/database/migrations
+    depends_on:
+      database:
+        condition: service_healthy
 
 volumes:
   database-data:

@@ -1,14 +1,18 @@
 import type { Request, Response } from "express";
-import { ApplicationModel } from "../modele/ApplicationModel.js";
-import { HealthView } from "../vue/HealthView.js";
+import type { ApplicationModel } from "../modele/ApplicationModel.js";
+import type { DatabaseModel } from "../modele/DatabaseModel.js";
+import type { HealthView } from "../vue/HealthView.js";
 
 export class HealthController {
   constructor(
-    private readonly model: ApplicationModel,
+    private readonly application: ApplicationModel,
+    private readonly database: DatabaseModel,
     private readonly view: HealthView,
   ) {}
 
-  show = (_request: Request, response: Response): void => {
-    response.status(200).json(this.view.render(this.model));
+  show = async (_request: Request, response: Response): Promise<void> => {
+    const ready = await this.database.isReachable();
+    // 503 signifie "service indisponible".
+    response.status(ready ? 200 : 503).json(this.view.render(this.application, ready));
   };
 }
