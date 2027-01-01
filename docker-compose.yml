@@ -1,5 +1,9 @@
 services:
   backend:
+    # Le backend attend que la base soit prête.
+    depends_on:
+      database:
+        condition: service_healthy
     build:
       context: ./backend
       dockerfile: ../docker/backend/Dockerfile
@@ -16,3 +20,24 @@ services:
           path: ./backend/package.json
         - action: rebuild
           path: ./backend/package-lock.json
+
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: honeymoney
+      POSTGRES_USER: honeymoney_admin
+      # ":?" arrête le lancement si la variable manque.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?à définir dans .env}
+    volumes:
+      # Le volume conserve les données quand le conteneur est supprimé.
+      - database-data:/var/lib/postgresql
+      # Scripts exécutés à la toute première création de la base.
+      - ./docker/database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U honeymoney_admin -d honeymoney"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  database-data:
