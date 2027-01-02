@@ -31,3 +31,16 @@ input {
   border: 1px solid #737373;
   border-radius: 4px;
 }
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+li button {
+  margin-left: 8px;
+}
+select {
+  padding: 8px;
+}

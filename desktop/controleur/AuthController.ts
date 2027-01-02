@@ -1,4 +1,5 @@
-import { ApiError, type User } from "../modele/AuthModel";
+import { ApiError } from "../modele/ApiClient";
+import type { User } from "../modele/AuthModel";
 
 export type AuthState =
   | { kind: "loading" }

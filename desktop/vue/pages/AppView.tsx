@@ -1,15 +1,18 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
 import type { AuthController, AuthState } from "../../controleur/AuthController";
+import type { CategoryController } from "../../controleur/CategoryController";
 import type { HealthController } from "../../controleur/HealthController";
+import { CategoriesView } from "./CategoriesView";
 import { HomeView } from "./HomeView";
 
 interface Props {
   auth: AuthController;
   health: HealthController;
+  categories: CategoryController;
 }
 
 /** Vue principale : choisit l'écran selon l'état. */
-export function AppView({ auth, health }: Props) {
+export function AppView({ auth, health, categories }: Props) {
   const [state, setState] = useState<AuthState>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
 
@@ -54,6 +57,7 @@ export function AppView({ auth, health }: Props) {
     return (
       <>
         <HomeView controller={health} />
+        <CategoriesView controller={categories} />
         <p>Connecté : {state.user.username}</p>
         <button onClick={() => void run(() => auth.logout())} disabled={busy}>
           Se déconnecter
