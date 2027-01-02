@@ -18,7 +18,7 @@ function securityPolicy(): Plugin {
           tag: "meta",
           attrs: {
             "http-equiv": "Content-Security-Policy",
-            content: `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:3000${socket}`,
+            content: `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:3000${socket}; object-src 'none'; base-uri 'none'; form-action 'none'`,
           },
           injectTo: "head-prepend",
         },

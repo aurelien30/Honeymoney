@@ -27,8 +27,8 @@ export class App {
   constructor(databaseUrl: string) {
     // Ne pas annoncer la technologie utilisée par le serveur.
     this.server.disable("x-powered-by");
-    // Autorise l'interface de développement, et elle seule.
-    this.server.use(cors({ origin: "http://localhost:5173" }));
+    // Seules les deux interfaces HoneyMoney : développement et application compilée.
+    this.server.use(cors({ origin: ["http://localhost:5173", "app://honeymoney"] }));
     // Lit le JSON reçu, avec une taille limitée.
     this.server.use(express.json({ limit: "10kb" }));
 

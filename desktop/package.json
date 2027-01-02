@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "start": "electron-vite preview"
   },
   "keywords": [],
   "author": "",
