@@ -11,6 +11,12 @@ export class ErrorHandler {
       return;
     }
 
+    // P2002 : code Prisma d'une valeur en double.
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+      response.status(409).json({ message: "Cet élément existe déjà" });
+      return;
+    }
+
     // Erreurs de lecture d'Express : JSON mal formé, corps trop gros.
     const status =
       typeof error === "object" &&

@@ -218,6 +218,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<
     id?: string;
     id_userId?: Prisma.CategoryIdUserIdCompoundUniqueInput;
     id_userId_type?: Prisma.CategoryIdUserIdTypeCompoundUniqueInput;
+    userId_type_name?: Prisma.CategoryUserIdTypeNameCompoundUniqueInput;
     AND?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
     OR?: Prisma.CategoryWhereInput[];
     NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
@@ -231,7 +232,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<
     transactions?: Prisma.TransactionListRelationFilter;
     budgets?: Prisma.BudgetListRelationFilter;
   },
-  "id" | "id_userId" | "id_userId_type"
+  "id" | "id_userId" | "id_userId_type" | "userId_type_name"
 >;
 
 export type CategoryOrderByWithAggregationInput = {
@@ -358,6 +359,12 @@ export type CategoryIdUserIdTypeCompoundUniqueInput = {
   id: string;
   userId: string;
   type: $Enums.CategoryType;
+};
+
+export type CategoryUserIdTypeNameCompoundUniqueInput = {
+  userId: string;
+  type: $Enums.CategoryType;
+  name: string;
 };
 
 export type CategoryCountOrderByAggregateInput = {

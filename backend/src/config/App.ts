@@ -1,22 +1,27 @@
 import cors from "cors";
 import express from "express";
 import { AuthController } from "../controleur/AuthController.js";
+import { CategoryController } from "../controleur/CategoryController.js";
 import { HealthController } from "../controleur/HealthController.js";
 import { SessionController } from "../controleur/SessionController.js";
 import { ErrorHandler } from "../middlewares/ErrorHandler.js";
 import { LoginLimiter } from "../middlewares/LoginLimiter.js";
 import { RequireAuth } from "../middlewares/RequireAuth.js";
 import { ApplicationModel } from "../modele/ApplicationModel.js";
+import { CategoryModel } from "../modele/CategoryModel.js";
 import { DatabaseModel } from "../modele/DatabaseModel.js";
 import { SessionModel } from "../modele/SessionModel.js";
 import { UserModel } from "../modele/UserModel.js";
 import { AuthRoutes } from "../routes/AuthRoutes.js";
+import { CategoryRoutes } from "../routes/CategoryRoutes.js";
 import { HealthRoutes } from "../routes/HealthRoutes.js";
 import { SessionRoutes } from "../routes/SessionRoutes.js";
 import { AuthService } from "../services/AuthService.js";
+import { CategoryService } from "../services/CategoryService.js";
 import { HealthView } from "../vue/HealthView.js";
 import { LoginService } from "../services/LoginService.js";
 import { SessionService } from "../services/SessionService.js";
+import { CategoryView } from "../vue/CategoryView.js";
 import { UserView } from "../vue/UserView.js";
 import { Database } from "./Database.js";
 
@@ -54,6 +59,15 @@ export class App {
     );
     const routes = new SessionRoutes(session, new LoginLimiter(), new RequireAuth(sessions));
     this.server.use("/api/v1", routes.router);
+    // Catégories, protégées par le même gardien.
+    const categories = new CategoryController(
+      new CategoryService(new CategoryModel(database.client)),
+      new CategoryView(),
+    );
+    this.server.use(
+      "/api/v1/categories",
+      new CategoryRoutes(categories, new RequireAuth(sessions)).router,
+    );
     this.server.use(new ErrorHandler().handle);
   }
 

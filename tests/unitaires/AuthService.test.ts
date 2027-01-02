@@ -4,6 +4,17 @@ import { AuthService, type UserStore } from "../../backend/src/services/AuthServ
 const input = { username: "Test", email: "test@example.com", password: "phrase-de-test-longue" };
 
 describe("AuthService", () => {
+  it("indique si un compte existe", async () => {
+    const create = vi.fn<UserStore["create"]>();
+
+    await expect(new AuthService({ count: async () => 0, create }).hasAccount()).resolves.toBe(
+      false,
+    );
+    await expect(new AuthService({ count: async () => 1, create }).hasAccount()).resolves.toBe(
+      true,
+    );
+  });
+
   it("enregistre un hachage, jamais le mot de passe", async () => {
     const create = vi
       .fn<UserStore["create"]>()

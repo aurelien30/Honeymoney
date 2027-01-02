@@ -49,6 +49,7 @@ model Category {
   // Combinaisons que les autres tables pourront référencer.
   @@unique([id, userId])
   @@unique([id, userId, type])
+  @@unique([userId, type, name])
   // Accélère la recherche des catégories d'un utilisateur.
   @@index([userId])
   @@map("categories")
