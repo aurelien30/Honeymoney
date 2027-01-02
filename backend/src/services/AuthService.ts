@@ -18,6 +18,10 @@ export interface UserStore {
 export class AuthService {
   constructor(private readonly users: UserStore) {}
 
+  async hasAccount(): Promise<boolean> {
+    return (await this.users.count()) > 0;
+  }
+
   async register({ username, email, password }: RegisterInput): Promise<PublicUser> {
     // La V1 est individuelle : un seul compte.
     if ((await this.users.count()) > 0) throw new AppError(409, "Un compte existe déjà");

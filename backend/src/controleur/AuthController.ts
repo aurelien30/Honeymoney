@@ -10,6 +10,11 @@ export class AuthController {
     private readonly view: UserView,
   ) {}
 
+  // Indique seulement si un compte existe, sans aucune information personnelle.
+  status = async (_request: Request, response: Response): Promise<void> => {
+    response.status(200).json({ hasAccount: await this.service.hasAccount() });
+  };
+
   register = async (request: Request, response: Response): Promise<void> => {
     const result = registerSchema.safeParse(request.body);
 
